@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peça um orçamento da recreação infantil AYYA Ser Brincante pelo WhatsApp.">
+  <title>AYYA Ser Brincante · Contrate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --yellow:#ffca67; --cream:#fff3d8; --ink:#2f461c; --purple:#79517b; --peach:#fed0a5; --green:#4f7028; --line:#dfb354; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--yellow); color:var(--ink); font-family:"Nunito Sans",sans-serif; }
+    .wrap { max-width:960px; margin:auto; padding:24px 16px 56px }
+    .brand { text-align:center; padding:20px 0 12px }
+    .brand svg { width:min(760px,100%); height:auto }
+    .banner { margin:8px 0 20px; background:var(--purple); color:var(--peach); border-radius:20px; text-align:center; padding:16px; transform:rotate(-.4deg) }
+    h1,h2,h3 { font-family:"Gaegu",cursive; line-height:1.05; margin:0 }
+    h1 { font-size:clamp(38px,8vw,72px) }
+    h2 { font-size:clamp(28px,6vw,40px); display:flex; align-items:center; gap:10px; margin:28px 0 12px }
+    h2 span { background:var(--purple); color:var(--peach); width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-size:24px }
+    .lead { max-width:650px; margin:16px auto 28px; text-align:center; font-size:17px }
+    .services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+    .service { border:0; border-radius:18px; background:var(--cream); box-shadow:0 0 0 2px var(--line); padding:18px; color:var(--ink); font:inherit; text-align:left; cursor:pointer }
+    .service.active { box-shadow:0 0 0 4px var(--purple) }
+    .service small { color:var(--purple); font-weight:800; text-transform:uppercase; letter-spacing:.06em }
+    .service h3 { font-size:30px; margin:5px 0 }
+    .service p { margin:0; color:#616145 }
+    .panel { background:var(--cream); border-radius:18px; box-shadow:0 0 0 2px var(--line); padding:18px }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+    .field { display:flex; flex-direction:column; gap:5px }
+    .field.wide { grid-column:1/-1 }
+    label { font-size:14px; font-weight:700 }
+    .req { color:var(--purple) }
+    input,select,textarea { width:100%; min-width:0; border:1px solid var(--line); border-radius:10px; padding:11px 12px; background:white; color:var(--ink); font:inherit; font-size:16px }
+    textarea { min-height:150px; resize:vertical }
+    .bad input,.bad select,.bad textarea { border-color:#a42d1b; box-shadow:0 0 0 2px #f1c7bd }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px }
+    .button { border:0; border-radius:999px; background:var(--green); color:white; padding:12px 24px; font:700 17px "Nunito Sans",sans-serif; cursor:pointer; text-decoration:none }
+    .button.secondary { background:transparent; color:var(--purple); box-shadow:inset 0 0 0 2px var(--purple) }
+    .hint { min-height:24px; margin:10px 0 0; color:#616145 }
+    .hint.error { color:#9d2b1a; font-weight:700 }
+    .footer { text-align:center; margin-top:32px; font-family:"Gaegu",cursive; font-size:22px }
+    @media(max-width:620px) { .services,.fields { grid-template-columns:1fr } .field.wide { grid-column:auto } .button { width:100%; text-align:center } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand" aria-label="AYYA Ser Brincante">
+      <svg viewBox="0 0 800 230" role="img" aria-label="AYYA Ser Brincante">
+        <circle cx="130" cy="115" r="82" fill="#7a4c80"/>
+        <circle cx="112" cy="92" r="15" fill="#fed0a5"/>
+        <circle cx="150" cy="92" r="15" fill="#fed0a5"/>
+        <path d="M76 150 Q130 188 184 150" fill="none" stroke="#fed0a5" stroke-width="14" stroke-linecap="round"/>
+        <text x="250" y="135" fill="#2f461c" font-family="Gaegu, cursive" font-size="112" font-weight="700">AYYA</text>
+        <text x="530" y="112" fill="#7a4c80" font-family="Gaegu, cursive" font-size="38">SER</text>
+        <text x="530" y="150" fill="#7a4c80" font-family="Gaegu, cursive" font-size="38">BRINCANTE</text>
+      </svg>
+    </div>
+    <div class="banner"><h1>Contrate a recreação</h1></div>
+    <p class="lead">Conte como será o encontro e envie o pedido pelo WhatsApp. A equipe da AYYA continua a conversa por lá.</p>
+
+    <section>
+      <h2><span>1</span> O que você procura?</h2>
+      <div class="services" id="services"></div>
+    </section>
+
+    <section>
+      <h2><span>2</span> Conte como vai ser</h2>
+      <form class="panel" id="form" novalidate>
+        <div class="fields" id="fields"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2><span>3</span> Envie pelo WhatsApp</h2>
+      <div class="panel">
+        <textarea id="message" aria-label="Mensagem para o WhatsApp"></textarea>
+        <div class="actions">
+          <a class="button" id="send" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <button class="button secondary" id="copy" type="button">Copiar mensagem</button>
+        </div>
+        <p class="hint" id="hint"></p>
+      </div>
+    </section>
+    <div class="footer">@ayyaserbrincante · WhatsApp (24) 99232-2657</div>
+  </main>
+
+  <script>
+    const PHONE="5524992322657";
+    const services=[
+      {id:"festa",name:"Recreação infantil",tag:"Festas e eventos",desc:"Atividades que valorizam a convivência, o movimento e a criatividade.",active:true,
+       fields:[
+        {key:"date",label:"Data da festa",type:"date"},
+        {key:"time",label:"Horário de início",type:"text",placeholder:"13h30"},
+        {key:"duration",label:"Duração",type:"text",placeholder:"4 horas"},
+        {key:"children",label:"Quantidade de crianças",type:"number",required:true},
+        {key:"age",label:"Faixa etária",type:"text",placeholder:"7 a 10 anos"},
+        {key:"theme",label:"Tema da festa",type:"text"},
+        {key:"place",label:"Endereço ou bairro",type:"text",wide:true},
+        {key:"space",label:"Espaço do evento",type:"select",options:["Coberto","Aberto","Ainda não sei"]},
+        {key:"toys",label:"Haverá brinquedos no local?",type:"select",options:["Sim","Não"]},
+        {key:"special",label:"Alguma criança precisa de atenção especial?",type:"select",options:["Não","Sim, conto nas observações"]}
+       ]},
+      {id:"ferias",name:"Brincar nas férias",tag:"Colônia de férias",desc:"Dias inteiros de brincadeiras, oficinas e convivência.",
+       fields:[
+        {key:"period",label:"Período desejado",type:"text",placeholder:"2 semanas em janeiro"},
+        {key:"shift",label:"Turno",type:"select",options:["Manhã","Tarde","Dia todo"]},
+        {key:"children",label:"Quantidade de crianças",type:"number",required:true},
+        {key:"age",label:"Faixa etária",type:"text",placeholder:"7 a 10 anos"},
+        {key:"place",label:"Cidade ou bairro",type:"text",wide:true}
+       ]},
+      {id:"jardim",name:"Jardim Brincante",tag:"Finais de semana",desc:"Projeto da AYYA com atividades aos finais de semana.",
+       fields:[
+        {key:"day",label:"Dia preferido",type:"select",options:["Sábado","Domingo","Os dois"]},
+        {key:"children",label:"Quantidade de crianças",type:"number",required:true},
+        {key:"age",label:"Faixa etária",type:"text",placeholder:"7 a 10 anos"},
+        {key:"place",label:"Cidade ou bairro",type:"text"}
+       ]},
+      {id:"maraca",name:"Maraca-Pet",tag:"Feiras ecológicas",desc:"Maracas feitas com garrafa PET para feiras e atividades ecológicas.",
+       fields:[
+        {key:"event",label:"Tipo de evento",type:"select",options:["Feira","Escola","Atividade ecológica","Outro"]},
+        {key:"date",label:"Data",type:"date"},
+        {key:"people",label:"Quantidade de participantes",type:"number",required:true},
+        {key:"place",label:"Endereço ou bairro",type:"text"}
+       ]}
+    ];
+    let current=services[0], values={}, touched=false, messageEdited=false;
+    const nameField={key:"name",label:"Seu nome",type:"text",required:true};
+    const obsField={key:"obs",label:"Algo mais que devemos saber?",type:"textarea",wide:true};
+    const $=id=>document.getElementById(id);
+    function allFields(){return [nameField,...current.fields,obsField]}
+    function missing(){return allFields().filter(f=>f.required&&!String(values[f.key]||"").trim())}
+    function format(field,value){value=String(value||"").trim();if(field.type==="date"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(value)){const [y,m,d]=value.split("-");return `${d}/${m}/${y}`}return value}
+    function buildMessage(){
+      const lines=["Olá! Vim pela página da AYYA Ser Brincante e quero pedir um orçamento.","",`*${current.name}*`];
+      allFields().forEach(field=>{if(field.key==="obs")return;const v=format(field,values[field.key]);if(v)lines.push(`${field.label}: ${v}`)});
+      if(values.obs)lines.push("",`Observações: ${values.obs}`);
+      lines.push("","","Pode me passar o valor e os horários disponíveis?");
+      return lines.join("\n");
+    }
+    function update(){
+      const miss=missing();
+      if(!messageEdited) $("message").value=buildMessage();
+      $("send").href=`https://wa.me/${PHONE}?text=${encodeURIComponent($("message").value)}`;
+      $("send").setAttribute("aria-disabled",miss.length?"true":"false");
+      const hint=$("hint");
+      hint.className="hint"+(touched&&miss.length?" error":"");
+      hint.textContent=miss.length?(touched?"Preencha: ":"Para enviar, preencha: ") + miss.map(f=>f.label).join(", ")+".":"Tudo certo. Ao tocar em enviar, o WhatsApp abre com a mensagem pronta.";
+      allFields().forEach(f=>{const w=$("w-"+f.key);if(w)w.classList.toggle("bad",touched&&miss.includes(f))});
+    }
+    function renderServices(){
+      const box=$("services");box.innerHTML="";
+      services.forEach(service=>{
+        const b=document.createElement("button");b.type="button";b.className="service"+(service===current?" active":"");b.setAttribute("aria-pressed",service===current?"true":"false");
+        b.innerHTML=`<small>${service.tag}</small><h3>${service.name}</h3><p>${service.desc}</p>`;
+        b.onclick=()=>{current=service;values={};touched=false;messageEdited=false;renderServices();renderFields();update()};
+        box.appendChild(b);
+      });
+    }
+    function renderFields(){
+      const box=$("fields");box.innerHTML="";
+      allFields().forEach(field=>{
+        const wrap=document.createElement("div");wrap.className="field"+(field.wide?" wide":"");wrap.id="w-"+field.key;
+        const label=document.createElement("label");label.htmlFor="f-"+field.key;label.textContent=field.label+(field.required?" *":"");wrap.appendChild(label);
+        let control;
+        if(field.type==="textarea"){control=document.createElement("textarea");control.rows=4}
+        else if(field.type==="select"){control=document.createElement("select");const empty=new Option("Escolher","");control.appendChild(empty);field.options.forEach(v=>control.appendChild(new Option(v,v)))}
+        else{control=document.createElement("input");control.type=field.type||"text";control.placeholder=field.placeholder||"";if(field.type==="number"){control.min=1;control.inputMode="numeric"}}
+        control.id="f-"+field.key;control.value=values[field.key]||"";control.oninput=control.onchange=()=>{values[field.key]=control.value;messageEdited=false;update()};
+        wrap.appendChild(control);box.appendChild(wrap);
+      });
+    }
+    $("message").addEventListener("input",()=>{messageEdited=true;update()});
+    $("copy").onclick=async()=>{
+      try{await navigator.clipboard.writeText($("message").value);$("hint").textContent="Mensagem copiada."}catch(e){$("message").select();$("hint").textContent="Texto selecionado. Copie e cole no WhatsApp."}
+    };
+    $("send").onclick=e=>{
+      const miss=missing();if(miss.length){e.preventDefault();touched=true;update();$("f-"+miss[0].key)?.focus()}
+    };
+    renderServices();renderFields();update();
+  </script>
+</body>
+</html>
